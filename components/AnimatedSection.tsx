@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useInView } from "motion/react";
+import { useInView } from "motion/react";
+import * as m from "motion/react-m";
 import { useRef } from "react";
 
 interface Props {
@@ -26,7 +27,7 @@ export default function AnimatedSection({
   };
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       initial={initial}
       animate={isInView ? { opacity: 1, y: 0, x: 0 } : initial}
@@ -34,6 +35,6 @@ export default function AnimatedSection({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

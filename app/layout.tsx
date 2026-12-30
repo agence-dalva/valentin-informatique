@@ -14,10 +14,10 @@ export const revalidate = 86400;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Valentin Informatique - Site internet, Ordinateurs, Dépannage à Montbéliard",
+  title: "Dépannage informatique à Montbéliard | Valentin Informatique",
   description:
-    "Valentin Informatique à Montbéliard : création de sites internet, montage PC sur mesure, dépannage informatique, sablage et gravure sur verre.",
-  keywords: "informatique, Montbéliard, site internet, dépannage, ordinateur, sablage, gravure",
+    "Dépannage informatique, PC sur mesure, vente d'ordinateurs, sablage et gravure sur verre à Montbéliard. 5/5 sur plus de 200 avis Google.",
+  keywords: "informatique, Montbéliard, dépannage, ordinateur, sablage, gravure",
   openGraph: {
     type: "website",
     locale: "fr_FR",

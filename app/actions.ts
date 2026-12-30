@@ -22,6 +22,10 @@ const ERREUR_ENVOI =
 // c'est un frein aux abus, pas une garantie absolue.
 const FENETRE_MS = 10 * 60 * 1000;
 const MAX_ENVOIS = 5;
+// Limite tous visiteurs confondus : tient même si un robot change d'adresse IP.
+const FENETRE_GLOBALE_MS = 60 * 60 * 1000;
+const MAX_ENVOIS_GLOBAL = 30;
+let envoisGlobaux: number[] = [];
 const envois = new Map<string, number[]>();
 
 function tropDEnvois(ip: string): boolean {
@@ -30,7 +34,9 @@ function tropDEnvois(ip: string): boolean {
     if (now - dates[dates.length - 1] > FENETRE_MS) envois.delete(cle);
   }
   const recents = (envois.get(ip) ?? []).filter((d) => now - d < FENETRE_MS);
-  if (recents.length >= MAX_ENVOIS) return true;
+  envoisGlobaux = envoisGlobaux.filter((d) => now - d < FENETRE_GLOBALE_MS);
+  if (recents.length >= MAX_ENVOIS || envoisGlobaux.length >= MAX_ENVOIS_GLOBAL) return true;
+  envoisGlobaux.push(now);
   envois.set(ip, [...recents, now]);
   return false;
 }
@@ -86,8 +92,9 @@ export async function envoyerMessage(input: ContactInput): Promise<ContactResult
       signal: AbortSignal.timeout(10_000),
     });
     if (!res.ok) {
-      // Statut seul : aucune donnée personnelle dans les journaux.
-      console.error(`Formulaire de contact : Resend a répondu ${res.status}.`);
+      // Statut et code d'erreur seuls : aucune donnée personnelle dans les journaux.
+      const detail: { name?: unknown } | null = await res.json().catch(() => null);
+      console.error(`Formulaire de contact : Resend a répondu ${res.status} (${texte(detail?.name) || "sans détail"}).`);
       return { ok: false, error: ERREUR_ENVOI };
     }
     return { ok: true };

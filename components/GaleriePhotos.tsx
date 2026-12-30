@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import AnimatedSection from "./AnimatedSection";
 
 const pcPhotos = [
@@ -49,6 +50,8 @@ export default function GaleriePhotos() {
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                loading={i < 4 ? "eager" : "lazy"}
+                fetchPriority={i === 0 ? "high" : undefined}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
@@ -62,7 +65,7 @@ export default function GaleriePhotos() {
       {/* Lightbox */}
       <AnimatePresence>
         {lightbox !== null && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -72,7 +75,7 @@ export default function GaleriePhotos() {
             className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center px-4"
             onClick={() => setLightbox(null)}
           >
-            <motion.div
+            <m.div
               initial={{ scale: 0.9 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0.9 }}
@@ -91,7 +94,7 @@ export default function GaleriePhotos() {
               </div>
               <p className="text-white text-center mt-4 font-medium">{pcPhotos[lightbox].label}</p>
               <p className="text-gray-400 text-center text-sm mt-1">{lightbox + 1} / {pcPhotos.length}</p>
-            </motion.div>
+            </m.div>
 
             <button type="button" autoFocus aria-label="Fermer" onClick={() => setLightbox(null)} className="absolute top-4 right-4 text-white/70 hover:text-white p-2">
               <X size={28} />
@@ -102,7 +105,7 @@ export default function GaleriePhotos() {
             <button type="button" aria-label="Photo suivante" onClick={(e) => { e.stopPropagation(); next(); }} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-white p-3 bg-white/10 hover:bg-white/20 rounded-full transition-all">
               <ChevronRight size={24} />
             </button>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

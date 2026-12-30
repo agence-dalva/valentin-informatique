@@ -3,11 +3,13 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { Menu, X, ExternalLink } from "lucide-react";
 
 const navLinks = [
   { href: "/", label: "Accueil", external: false },
+  { href: "/services", label: "Services", external: false },
   { href: "https://www.agence-dalva.fr", label: "Agence Dalva", external: true },
   { href: "/galerie", label: "Galerie", external: false },
   { href: "/#Contact", label: "Contact", external: false },
@@ -36,7 +38,7 @@ export default function Header() {
               src="/Logo Valentin Informatiquev2.png"
               alt="Valentin Informatique"
               width={170}
-              height={52}
+              height={22}
               className="object-contain"
               preload
             />
@@ -50,33 +52,33 @@ export default function Header() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="relative text-gray-600 hover:text-orange-500 font-medium transition-colors duration-200 text-sm group inline-flex items-center gap-1"
+                  className="relative text-gray-600 hover:text-orange-700 font-medium transition-colors duration-200 text-sm group inline-flex items-center gap-1"
                 >
                   {link.label}
                   <ExternalLink size={12} className="opacity-60" />
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-500 group-hover:w-full transition-all duration-300" />
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-700 group-hover:w-full transition-all duration-300" />
                 </a>
               ) : (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="relative text-gray-600 hover:text-orange-500 font-medium transition-colors duration-200 text-sm group"
+                  className="relative text-gray-600 hover:text-orange-700 font-medium transition-colors duration-200 text-sm group"
                 >
                   {link.label}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-500 group-hover:w-full transition-all duration-300" />
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-700 group-hover:w-full transition-all duration-300" />
                 </Link>
               )
             )}
             <Link
               href="/#Contact"
-              className="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-5 py-2 rounded-full transition-all duration-200 hover:shadow-lg hover:shadow-orange-200"
+              className="bg-orange-700 hover:bg-orange-800 text-white font-semibold text-sm px-5 py-2 rounded-full transition-all duration-200 hover:shadow-lg hover:shadow-orange-200"
             >
               Contact
             </Link>
           </nav>
 
           <button
-            className="md:hidden p-2 text-gray-600 hover:text-orange-500 transition-colors"
+            className="md:hidden p-2 text-gray-600 hover:text-orange-700 transition-colors"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Menu"
             aria-expanded={menuOpen}
@@ -88,7 +90,7 @@ export default function Header() {
 
       <AnimatePresence>
         {menuOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
@@ -103,7 +105,7 @@ export default function Header() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-gray-700 hover:text-orange-500 font-medium py-3 px-3 rounded-lg hover:bg-orange-50 transition-all inline-flex items-center gap-2"
+                    className="text-gray-700 hover:text-orange-700 font-medium py-3 px-3 rounded-lg hover:bg-orange-50 transition-all inline-flex items-center gap-2"
                     onClick={() => setMenuOpen(false)}
                   >
                     {link.label}
@@ -113,7 +115,7 @@ export default function Header() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="text-gray-700 hover:text-orange-500 font-medium py-3 px-3 rounded-lg hover:bg-orange-50 transition-all"
+                    className="text-gray-700 hover:text-orange-700 font-medium py-3 px-3 rounded-lg hover:bg-orange-50 transition-all"
                     onClick={() => setMenuOpen(false)}
                   >
                     {link.label}
@@ -121,7 +123,7 @@ export default function Header() {
                 )
               )}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

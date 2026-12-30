@@ -23,16 +23,16 @@ export default function Carte() {
 
   return (
     <div className="h-full min-h-[400px] bg-gray-100 flex flex-col items-center justify-center text-center p-8">
-      <MapPin size={40} className="text-orange-500 mb-4" />
+      <MapPin size={40} className="text-orange-700 mb-4" />
       <p className="font-semibold text-gray-900">6 Faubourg de Besançon, 25200 Montbéliard</p>
       <button
         type="button"
         onClick={() => setVisible(true)}
-        className="mt-5 bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-6 py-3 rounded-full transition-colors"
+        className="mt-5 bg-orange-700 hover:bg-orange-800 text-white font-semibold text-sm px-6 py-3 rounded-full transition-colors"
       >
         Afficher la carte
       </button>
-      <p className="text-gray-500 text-xs mt-3 max-w-xs">
+      <p className="text-gray-600 text-xs mt-3 max-w-xs">
         La carte est fournie par Google, qui peut alors recevoir votre adresse IP et déposer des cookies.
       </p>
     </div>

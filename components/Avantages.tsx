@@ -27,7 +27,7 @@ export default function Avantages() {
     <section className="py-24 px-4 bg-white">
       <div className="max-w-6xl mx-auto">
         <AnimatedSection className="text-center mb-16">
-          <p className="text-orange-500 font-semibold text-sm uppercase tracking-widest mb-3">Pourquoi nous choisir</p>
+          <p className="text-orange-700 font-semibold text-sm uppercase tracking-widest mb-3">Pourquoi nous choisir</p>
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">Ce qui nous distingue</h2>
         </AnimatedSection>
 
@@ -39,8 +39,8 @@ export default function Avantages() {
                 <div className="group relative bg-white border border-gray-100 rounded-2xl p-8 hover:border-orange-200 hover:shadow-xl hover:shadow-orange-100/60 transition-all duration-500 hover:-translate-y-1 h-full">
                   <div className="absolute inset-0 bg-gradient-to-br from-orange-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
                   <div className="relative">
-                    <div className="inline-flex items-center justify-center w-14 h-14 bg-orange-100 group-hover:bg-orange-500 rounded-xl mb-5 transition-colors duration-300">
-                      <Icon className="text-orange-500 group-hover:text-white transition-colors duration-300" size={26} />
+                    <div className="inline-flex items-center justify-center w-14 h-14 bg-orange-100 group-hover:bg-orange-700 rounded-xl mb-5 transition-colors duration-300">
+                      <Icon className="text-orange-700 group-hover:text-white transition-colors duration-300" size={26} />
                     </div>
                     <h3 className="text-xl font-bold text-gray-900 mb-3">{item.title}</h3>
                     <p className="text-gray-500 leading-relaxed text-sm">{item.description}</p>

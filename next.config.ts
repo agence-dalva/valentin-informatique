@@ -35,9 +35,16 @@ const nextConfig: NextConfig = {
   // Adresses de l'ancien site IONOS, pour garder les visites venant de Google.
   async redirects() {
     return [
-      { source: "/nos-services/montage-d-ordinateur-sur-mesure", destination: "/galerie", permanent: true },
-      { source: "/nos-services/:path*", destination: "/#services", permanent: true },
-      { source: "/entretien-et-nettoyage", destination: "/#services", permanent: true },
+      { source: "/nos-services", destination: "/services", permanent: true },
+      { source: "/nos-services/creation-de-site-internet", destination: "/services#site-internet", permanent: true },
+      { source: "/nos-services/montage-d-ordinateur-sur-mesure", destination: "/services#pc-sur-mesure", permanent: true },
+      { source: "/nos-services/depannage-et-reparation", destination: "/services#depannage", permanent: true },
+      { source: "/nos-services/:path*", destination: "/services", permanent: true },
+      { source: "/entretien-et-nettoyage", destination: "/services#maintenance", permanent: true },
+      { source: "/newpage", destination: "/services#vente", permanent: true },
+      { source: "/newpage1b3c91e5", destination: "/services", permanent: true },
+      // Fiches de l'ancienne boutique en ligne (ex. /Office-2019-p138957107).
+      { source: "/:fiche(.+-[cp]\\d{6,})", destination: "/services#vente", permanent: true },
     ];
   },
 };

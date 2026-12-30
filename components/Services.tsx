@@ -8,8 +8,8 @@ const services = [
     title: "Ordinateurs portables",
     description:
       "Vente d'ordinateurs portables neufs et reconditionnés, sélectionnés pour leur fiabilité. Pour les étudiants, les professionnels ou la famille.",
-    link: "/#Contact",
-    linkLabel: "Nous consulter",
+    link: "/services#vente",
+    linkLabel: "Nos ordinateurs portables",
     accent: "from-orange-400 to-orange-600",
   },
   {
@@ -17,8 +17,8 @@ const services = [
     title: "PC sur mesure",
     description:
       "Assemblage d'ordinateurs de bureau sur mesure — gaming haute performance ou bureautique optimisé. Chaque composant est choisi selon votre usage et budget.",
-    link: "/galerie",
-    linkLabel: "Voir nos réalisations",
+    link: "/services#pc-sur-mesure",
+    linkLabel: "Nos PC sur mesure",
     accent: "from-amber-400 to-orange-500",
   },
   {
@@ -26,8 +26,8 @@ const services = [
     title: "Dépannage & réparations",
     description:
       "Diagnostic et réparation pour Windows, Mac et Linux. Interventions en boutique ou à domicile pour particuliers et entreprises.",
-    link: "/#Contact",
-    linkLabel: "Prendre rendez-vous",
+    link: "/services#depannage",
+    linkLabel: "Notre dépannage",
     accent: "from-orange-500 to-red-500",
   },
   {
@@ -35,8 +35,8 @@ const services = [
     title: "Maintenance & entretien",
     description:
       "Formules de maintenance préventive et curative pour particuliers et professionnels. Sécurité, sauvegardes, mises à jour — on s'occupe de tout.",
-    link: "/#Contact",
-    linkLabel: "Découvrir les formules",
+    link: "/services#maintenance",
+    linkLabel: "Notre maintenance",
     accent: "from-orange-300 to-orange-500",
   },
 ];
@@ -46,7 +46,7 @@ export default function Services() {
     <section id="services" className="py-24 px-4 bg-gray-50">
       <div className="max-w-6xl mx-auto">
         <AnimatedSection className="text-center mb-16">
-          <p className="text-orange-500 font-semibold text-sm uppercase tracking-widest mb-3">Ce que nous faisons</p>
+          <p className="text-orange-700 font-semibold text-sm uppercase tracking-widest mb-3">Ce que nous faisons</p>
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Nos services</h2>
           <p className="text-gray-500 max-w-xl mx-auto">
             Depuis 2019, une gamme complète de services informatiques pour particuliers et professionnels à Montbéliard.
@@ -67,7 +67,7 @@ export default function Services() {
                     <p className="text-gray-500 text-sm leading-relaxed flex-1">{service.description}</p>
                     <Link
                       href={service.link}
-                      className="mt-5 text-orange-500 hover:text-orange-700 font-semibold text-sm inline-flex items-center gap-1 group/link"
+                      className="mt-5 text-orange-700 hover:text-orange-900 font-semibold text-sm inline-flex items-center gap-1 group/link"
                     >
                       {service.linkLabel}
                       <span className="group-hover/link:translate-x-1 transition-transform inline-block">→</span>
@@ -84,13 +84,13 @@ export default function Services() {
             <span className="text-2xl">🌐</span>
             <div className="text-left">
               <p className="text-sm font-semibold text-gray-900">Besoin d&apos;un site internet ?</p>
-              <p className="text-xs text-gray-500">Nous travaillons avec notre partenaire</p>
+              <p className="text-xs text-gray-500">Confiez-le à notre partenaire</p>
             </div>
             <a
               href="https://www.agence-dalva.fr"
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-5 py-2 rounded-full transition-all hover:shadow-md whitespace-nowrap"
+              className="ml-2 bg-orange-700 hover:bg-orange-800 text-white font-semibold text-sm px-5 py-2 rounded-full transition-all hover:shadow-md whitespace-nowrap"
             >
               Agence Dalva →
             </a>

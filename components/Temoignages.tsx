@@ -1,63 +1,54 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { ChevronLeft, ChevronRight, Star, Quote } from "lucide-react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
+import { ArrowRight, ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { avis, AVIS_GOOGLE_URL } from "@/lib/avis";
 import AnimatedSection from "./AnimatedSection";
-
-const temoignages = [
-  { nom: "Mike Ange", texte: "Merci à Valentin, personne accueillante et souriante. Il a su répondre à toutes mes questions et m'a conseillé avec professionnalisme. Je recommande vivement !", note: 5, initiale: "M" },
-  { nom: "Amélie Masson", texte: "Soucieux du détail et de la qualité. Valentin a réalisé mon PC sur mesure avec un soin particulier. Le résultat est excellent, je suis très satisfaite.", note: 5, initiale: "A" },
-  { nom: "Florence Delouvrier", texte: "Accueil très sympathique et service de qualité. Valentin a résolu mon problème informatique rapidement. Je n'hésiterai pas à faire appel à lui de nouveau.", note: 5, initiale: "F" },
-  { nom: "Patricia Lecomte", texte: "Professionnalisme et sérieux au rendez-vous. Je recommande sans hésitation Valentin Informatique pour tous vos besoins informatiques.", note: 5, initiale: "P" },
-  { nom: "Golden Vape", texte: "Un service impeccable. Valentin a su comprendre nos besoins et livrer un travail de qualité dans les délais. Très professionnel et à l'écoute.", note: 5, initiale: "G" },
-  { nom: "Thomas V.", texte: "Valentin est un jeune entrepreneur sympa, compétent et arrangeant. Mon PC gaming est top, je suis ravi. Je recommande chaleureusement.", note: 5, initiale: "T" },
-  { nom: "David P.", texte: "Délais plus que respectés, qualité au rendez-vous. L'assemblage de mon PC est parfait, tout fonctionne impeccablement. Merci Valentin !", note: 5, initiale: "D" },
-  { nom: "Paul B.", texte: "PC top, personne à l'écoute, dépannage rapide. Valentin a été très réactif et efficace pour résoudre mon problème. Je recommande à 100%.", note: 5, initiale: "P" },
-  { nom: "Gaëtan L.", texte: "Très bon service, Valentin est compétent et disponible. Mon PC a été assemblé avec soin et fonctionne parfaitement. Je suis très satisfait.", note: 5, initiale: "G" },
-  { nom: "Jean-Pierre M.", texte: "Excellent rapport qualité/prix et service rapide. Valentin a réparé mon ordinateur en moins d'une journée. Boutique accueillante, je reviendrai !", note: 5, initiale: "J" },
-  { nom: "Sophie R.", texte: "Intervention à domicile très rapide, Valentin est ponctuel et efficace. Mon Mac ne démarrait plus, réparé en une heure sur place. Super service !", note: 5, initiale: "S" },
-  { nom: "Marc D.", texte: "J'ai pris la formule maintenance professionnelle, c'est un vrai plus pour mon entreprise. Plus aucune panne surprise, tout est géré en amont. Merci !", note: 5, initiale: "M" },
-];
+import NoteGoogle from "./NoteGoogle";
 
 export default function Temoignages() {
   const [page, setPage] = useState(0);
   const [direction, setDirection] = useState(1);
   const perPage = 3;
-  const totalPages = Math.ceil(temoignages.length / perPage);
+  const totalPages = Math.ceil((avis.length + 1) / perPage) // + 1 : la carte « tous les avis »;
 
   const navigate = (dir: number) => {
     setDirection(dir);
     setPage((p) => (p + dir + totalPages) % totalPages);
   };
 
-  const visible = temoignages.slice(page * perPage, page * perPage + perPage);
+  const visible = avis.slice(page * perPage, page * perPage + perPage);
 
   return (
-    <section className="py-24 px-4 bg-white overflow-hidden">
+    <section id="avis" className="scroll-mt-12 py-24 px-4 bg-white overflow-hidden">
       <div className="max-w-6xl mx-auto">
         <AnimatedSection className="text-center mb-16">
-          <p className="text-orange-500 font-semibold text-sm uppercase tracking-widest mb-3">Témoignages</p>
+          <p className="text-orange-700 font-semibold text-sm uppercase tracking-widest mb-3">Témoignages</p>
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Ce que disent nos clients</h2>
-          <div className="flex items-center justify-center gap-1 mb-2">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} size={22} className="text-yellow-400 fill-yellow-400" />
-            ))}
+          <div className="mt-8 inline-flex flex-col sm:flex-row items-center gap-5 sm:gap-8 bg-gray-900 text-white rounded-3xl px-8 py-7 shadow-xl">
+            <p className="text-6xl font-bold leading-none">
+              5<span className="text-2xl text-gray-300">/5</span>
+            </p>
+            <div className="text-center sm:text-left">
+              <NoteGoogle size={28} />
+              <p className="text-lg font-semibold mt-1">Plus de 200 avis sur Google</p>
+            </div>
+            <a
+              href={AVIS_GOOGLE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-white text-gray-900 hover:bg-orange-50 font-semibold text-sm px-6 py-3 rounded-full transition-colors whitespace-nowrap"
+            >
+              Voir tous les avis
+            </a>
           </div>
-          <p className="text-gray-500 font-medium">+200 avis · Note moyenne 5/5 sur Google</p>
-          <a
-            href="https://share.google/b7svRTruHxFeFupsj"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block mt-3 text-orange-500 hover:text-orange-700 font-medium text-sm hover:underline"
-          >
-            Voir tous les avis Google →
-          </a>
         </AnimatedSection>
 
         <div className="relative min-h-[280px]">
           <AnimatePresence mode="wait" custom={direction}>
-            <motion.div
+            <m.div
               key={page}
               custom={direction}
               initial={{ opacity: 0, x: direction * 60 }}
@@ -72,32 +63,40 @@ export default function Temoignages() {
                   className="relative bg-gray-50 rounded-2xl p-7 border border-gray-100 hover:border-orange-200 hover:shadow-lg hover:shadow-orange-50 transition-all duration-300"
                 >
                   <Quote className="absolute top-5 right-5 text-orange-200" size={28} />
-                  <div className="flex items-center gap-1 mb-4">
-                    {Array.from({ length: t.note }).map((_, i) => (
-                      <Star key={i} size={14} className="text-yellow-400 fill-yellow-400" />
-                    ))}
-                  </div>
+                  <NoteGoogle size={14} className="mb-4" />
                   <p className="text-gray-700 text-sm leading-relaxed mb-5 italic">&quot;{t.texte}&quot;</p>
                   <div className="flex items-center gap-3 pt-4 border-t border-gray-200">
-                    <div className="w-10 h-10 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0">
-                      {t.initiale}
+                    <div className="w-10 h-10 bg-gradient-to-br from-orange-700 to-orange-800 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0">
+                      {t.nom[0]}
                     </div>
                     <div>
                       <span className="font-semibold text-gray-900 text-sm block">{t.nom}</span>
-                      <span className="text-xs text-gray-400">Avis Google vérifié ✓</span>
+                      <span className="text-xs text-gray-500">Avis Google</span>
                     </div>
                   </div>
                 </div>
               ))}
-            </motion.div>
+              {page === totalPages - 1 && (
+                <a
+                  href={AVIS_GOOGLE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col items-center justify-center text-center bg-orange-700 hover:bg-orange-800 text-white rounded-2xl p-7 transition-colors"
+                >
+                  <span className="text-3xl font-bold mb-2">+200 avis</span>
+                  <span className="text-sm mb-4">Lisez tous les autres sur Google</span>
+                  <ArrowRight size={22} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                </a>
+              )}
+            </m.div>
           </AnimatePresence>
         </div>
 
         <div className="flex items-center justify-center gap-5 mt-10">
-          <button type="button" aria-label="Avis précédents" onClick={() => navigate(-1)} className="p-3 rounded-full border border-gray-200 hover:border-orange-400 hover:text-orange-500 hover:bg-orange-50 transition-all">
+          <button type="button" aria-label="Avis précédents" onClick={() => navigate(-1)} className="p-3 rounded-full border border-gray-200 hover:border-orange-400 hover:text-orange-700 hover:bg-orange-50 transition-all">
             <ChevronLeft size={20} />
           </button>
-          <div className="flex gap-2">
+          <div className="flex gap-1">
             {Array.from({ length: totalPages }).map((_, i) => (
               <button
                 key={i}
@@ -105,11 +104,15 @@ export default function Temoignages() {
                 aria-label={`Page d'avis ${i + 1}`}
                 aria-current={i === page}
                 onClick={() => { setDirection(i > page ? 1 : -1); setPage(i); }}
-                className={`h-2 rounded-full transition-all duration-300 ${i === page ? "w-8 bg-orange-500" : "w-2 bg-gray-300"}`}
-              />
+                className="h-6 min-w-6 flex items-center justify-center"
+              >
+                <span
+                  className={`h-2 rounded-full transition-all duration-300 ${i === page ? "w-8 bg-orange-700" : "w-2 bg-gray-500"}`}
+                />
+              </button>
             ))}
           </div>
-          <button type="button" aria-label="Avis suivants" onClick={() => navigate(1)} className="p-3 rounded-full border border-gray-200 hover:border-orange-400 hover:text-orange-500 hover:bg-orange-50 transition-all">
+          <button type="button" aria-label="Avis suivants" onClick={() => navigate(1)} className="p-3 rounded-full border border-gray-200 hover:border-orange-400 hover:text-orange-700 hover:bg-orange-50 transition-all">
             <ChevronRight size={20} />
           </button>
         </div>

@@ -24,8 +24,8 @@ export default function MentionsLegalesPage() {
               <p><strong>SIRET :</strong> 844 862 102 00036</p>
               <p><strong>Directeur de la publication :</strong> Valentin Loll</p>
               <p><strong>Adresse :</strong> 6 Faubourg de Besançon, 25200 Montbéliard, France</p>
-              <p><strong>Téléphone :</strong> <a href="tel:0666278108" className="text-blue-600 hover:underline">06 66 27 81 08</a></p>
-              <p><strong>Email :</strong> <a href="mailto:contact@valentin-informatique.com" className="text-blue-600 hover:underline">contact@valentin-informatique.com</a></p>
+              <p><strong>Téléphone :</strong> <a href="tel:0666278108" className="text-orange-700 underline hover:text-orange-900">06 66 27 81 08</a></p>
+              <p><strong>Email :</strong> <a href="mailto:contact@valentin-informatique.com" className="text-orange-700 underline hover:text-orange-900">contact@valentin-informatique.com</a></p>
             </div>
           </section>
 
@@ -51,7 +51,7 @@ export default function MentionsLegalesPage() {
               uniquement pour traiter votre demande. Elles nous sont transmises par e-mail via le service Resend
               (États-Unis). Conformément au RGPD, vous disposez d&apos;un droit d&apos;accès, de
               rectification et de suppression de vos données. Pour exercer ce droit, contactez-nous à{" "}
-              <a href="mailto:contact@valentin-informatique.com" className="text-blue-600 hover:underline">
+              <a href="mailto:contact@valentin-informatique.com" className="text-orange-700 underline hover:text-orange-900">
                 contact@valentin-informatique.com
               </a>
               .

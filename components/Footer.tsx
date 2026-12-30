@@ -12,11 +12,11 @@ export default function Footer() {
               src="/Logo Valentin Informatiquev2.png"
               alt="Valentin Informatique"
               width={170}
-              height={52}
+              height={22}
               className="object-contain mb-4"
               style={{ filter: "brightness(0) invert(1)" }}
             />
-            <p className="text-sm text-gray-500 leading-relaxed max-w-xs">
+            <p className="text-sm text-gray-400 leading-relaxed max-w-xs">
               Votre expert informatique à Montbéliard depuis 2019. Vente, assemblage PC,
               dépannage et maintenance pour particuliers et professionnels.
             </p>
@@ -25,7 +25,7 @@ export default function Footer() {
                 href="https://www.facebook.com/valentin.informatique"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 bg-white/5 hover:bg-orange-500 border border-white/10 rounded-lg flex items-center justify-center text-gray-400 hover:text-white transition-all duration-200"
+                className="w-9 h-9 bg-white/5 hover:bg-orange-700 border border-white/10 rounded-lg flex items-center justify-center text-gray-400 hover:text-white transition-all duration-200"
                 aria-label="Facebook"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -36,7 +36,7 @@ export default function Footer() {
                 href="https://www.instagram.com/valentininformatique/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 bg-white/5 hover:bg-orange-500 border border-white/10 rounded-lg flex items-center justify-center text-gray-400 hover:text-white transition-all duration-200"
+                className="w-9 h-9 bg-white/5 hover:bg-orange-700 border border-white/10 rounded-lg flex items-center justify-center text-gray-400 hover:text-white transition-all duration-200"
                 aria-label="Instagram"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -45,7 +45,7 @@ export default function Footer() {
               </a>
               <a
                 href="mailto:contact@valentin-informatique.com"
-                className="w-9 h-9 bg-white/5 hover:bg-orange-500 border border-white/10 rounded-lg flex items-center justify-center text-gray-400 hover:text-white transition-all duration-200"
+                className="w-9 h-9 bg-white/5 hover:bg-orange-700 border border-white/10 rounded-lg flex items-center justify-center text-gray-400 hover:text-white transition-all duration-200"
                 aria-label="Email"
               >
                 <Mail size={16} />
@@ -54,9 +54,10 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-white text-sm mb-5">Navigation</h4>
+            <h2 className="font-semibold text-white text-sm mb-5">Navigation</h2>
             <ul className="space-y-2.5 text-sm">
               <li><Link href="/" className="hover:text-orange-400 transition-colors">Accueil</Link></li>
+              <li><Link href="/services" className="hover:text-orange-400 transition-colors">Services</Link></li>
               <li>
                 <a href="https://www.agence-dalva.fr" target="_blank" rel="noopener noreferrer" className="hover:text-orange-400 transition-colors">
                   Agence Dalva
@@ -69,7 +70,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-white text-sm mb-5">Coordonnées</h4>
+            <h2 className="font-semibold text-white text-sm mb-5">Coordonnées</h2>
             <ul className="space-y-3.5 text-sm">
               <li className="flex items-start gap-2.5">
                 <MapPin size={14} className="text-orange-500 mt-0.5 shrink-0" />
@@ -93,9 +94,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/5 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-600">
+        <div className="border-t border-white/5 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-400">
           <p>© {new Date().getFullYear()} Valentin Informatique. Tous droits réservés.</p>
-          <Link href="/mentions-legales" className="hover:text-gray-400 transition-colors">
+          <Link href="/mentions-legales" className="hover:text-white transition-colors">
             Mentions légales
           </Link>
         </div>

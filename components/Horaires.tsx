@@ -31,13 +31,13 @@ export default function Horaires() {
               isToday ? "bg-orange-50 border border-orange-200" : "hover:bg-gray-100"
             }`}
           >
-            <span className={`font-medium ${isToday ? "text-orange-600" : "text-gray-800"}`}>
+            <span className={`font-medium ${isToday ? "text-orange-800" : "text-gray-800"}`}>
               {h.jour}
               {isToday && (
-                <span className="ml-2 text-xs bg-orange-500 text-white px-2 py-0.5 rounded-full">Aujourd&apos;hui</span>
+                <span className="ml-2 text-xs bg-orange-700 text-white px-2 py-0.5 rounded-full">Aujourd&apos;hui</span>
               )}
             </span>
-            <span className={`text-sm font-medium ${h.ferme ? "text-red-400" : isToday ? "text-orange-600" : "text-gray-600"}`}>
+            <span className={`text-sm font-medium ${h.ferme ? "text-red-700" : isToday ? "text-orange-800" : "text-gray-600"}`}>
               {h.heures}
             </span>
           </div>

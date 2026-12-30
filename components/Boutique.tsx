@@ -7,7 +7,7 @@ export default function Boutique() {
     <section className="py-24 px-4 bg-gray-50">
       <div className="max-w-6xl mx-auto">
         <AnimatedSection className="text-center mb-16">
-          <p className="text-orange-500 font-semibold text-sm uppercase tracking-widest mb-3">Venez nous voir</p>
+          <p className="text-orange-700 font-semibold text-sm uppercase tracking-widest mb-3">Venez nous voir</p>
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">Notre boutique</h2>
         </AnimatedSection>
 
@@ -23,7 +23,7 @@ export default function Boutique() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
               <div className="absolute bottom-5 left-5 bg-white/95 backdrop-blur-sm rounded-xl px-4 py-2.5 shadow-lg flex items-center gap-2">
-                <Award size={16} className="text-orange-500" />
+                <Award size={16} className="text-orange-700" />
                 <div>
                   <p className="font-semibold text-gray-900 text-sm">Valentin Informatique</p>
                   <p className="text-gray-500 text-xs">Ouvert depuis 2019</p>
@@ -54,11 +54,11 @@ export default function Boutique() {
                   { icon: Clock, content: "Mar–Ven : 10h–17h30  ·  Sam : 10h–15h", href: null },
                 ].map(({ icon: Icon, content, href }) => (
                   <div key={content} className="flex items-center gap-4 group">
-                    <div className="w-11 h-11 bg-orange-100 group-hover:bg-orange-500 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300">
-                      <Icon size={18} className="text-orange-500 group-hover:text-white transition-colors duration-300" />
+                    <div className="w-11 h-11 bg-orange-100 group-hover:bg-orange-700 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300">
+                      <Icon size={18} className="text-orange-700 group-hover:text-white transition-colors duration-300" />
                     </div>
                     {href ? (
-                      <a href={href} className="text-gray-700 hover:text-orange-500 transition-colors font-medium">{content}</a>
+                      <a href={href} className="text-gray-700 hover:text-orange-700 transition-colors font-medium">{content}</a>
                     ) : (
                       <span className="text-gray-700 font-medium">{content}</span>
                     )}
@@ -69,7 +69,7 @@ export default function Boutique() {
               <div className="mt-8 pt-6 border-t border-gray-200">
                 <a
                   href="tel:0666278108"
-                  className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-7 py-3 rounded-full transition-all duration-200 hover:shadow-lg hover:shadow-orange-200"
+                  className="inline-flex items-center gap-2 bg-orange-700 hover:bg-orange-800 text-white font-semibold px-7 py-3 rounded-full transition-all duration-200 hover:shadow-lg hover:shadow-orange-200"
                 >
                   <Phone size={16} />
                   Appeler maintenant
