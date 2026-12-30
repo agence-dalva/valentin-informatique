@@ -1,25 +1,27 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
-import { ArrowRight, ChevronLeft, ChevronRight, Quote } from "lucide-react";
-import { avis, AVIS_GOOGLE_URL } from "@/lib/avis";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { avis, avisAccueil, AVIS_GOOGLE_URL } from "@/lib/avis";
 import AnimatedSection from "./AnimatedSection";
+import CarteAvis from "./CarteAvis";
 import NoteGoogle from "./NoteGoogle";
 
 export default function Temoignages() {
   const [page, setPage] = useState(0);
   const [direction, setDirection] = useState(1);
   const perPage = 3;
-  const totalPages = Math.ceil((avis.length + 1) / perPage) // + 1 : la carte « tous les avis »;
+  const totalPages = Math.ceil((avisAccueil.length + 1) / perPage) // + 1 : la carte « tous les avis »;
 
   const navigate = (dir: number) => {
     setDirection(dir);
     setPage((p) => (p + dir + totalPages) % totalPages);
   };
 
-  const visible = avis.slice(page * perPage, page * perPage + perPage);
+  const visible = avisAccueil.slice(page * perPage, page * perPage + perPage);
 
   return (
     <section id="avis" className="scroll-mt-12 py-24 px-4 bg-white overflow-hidden">
@@ -41,7 +43,7 @@ export default function Temoignages() {
               rel="noopener noreferrer"
               className="bg-white text-gray-900 hover:bg-orange-50 font-semibold text-sm px-6 py-3 rounded-full transition-colors whitespace-nowrap"
             >
-              Voir tous les avis
+              Voir sur Google
             </a>
           </div>
         </AnimatedSection>
@@ -57,36 +59,18 @@ export default function Temoignages() {
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className="grid grid-cols-1 md:grid-cols-3 gap-6"
             >
-              {visible.map((t) => (
-                <div
-                  key={t.nom + t.texte}
-                  className="relative bg-gray-50 rounded-2xl p-7 border border-gray-100 hover:border-orange-200 hover:shadow-lg hover:shadow-orange-50 transition-all duration-300"
-                >
-                  <Quote className="absolute top-5 right-5 text-orange-200" size={28} />
-                  <NoteGoogle size={14} className="mb-4" />
-                  <p className="text-gray-700 text-sm leading-relaxed mb-5 italic">&quot;{t.texte}&quot;</p>
-                  <div className="flex items-center gap-3 pt-4 border-t border-gray-200">
-                    <div className="w-10 h-10 bg-gradient-to-br from-orange-700 to-orange-800 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0">
-                      {t.nom[0]}
-                    </div>
-                    <div>
-                      <span className="font-semibold text-gray-900 text-sm block">{t.nom}</span>
-                      <span className="text-xs text-gray-500">Avis Google</span>
-                    </div>
-                  </div>
-                </div>
+              {visible.map((a) => (
+                <CarteAvis key={a.nom} avis={a} />
               ))}
               {page === totalPages - 1 && (
-                <a
-                  href={AVIS_GOOGLE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/avis"
                   className="group flex flex-col items-center justify-center text-center bg-orange-700 hover:bg-orange-800 text-white rounded-2xl p-7 transition-colors"
                 >
-                  <span className="text-3xl font-bold mb-2">+200 avis</span>
-                  <span className="text-sm mb-4">Lisez tous les autres sur Google</span>
+                  <span className="text-3xl font-bold mb-2">{avis.length} avis à lire</span>
+                  <span className="text-sm mb-4">Découvrez les retours de nos clients</span>
                   <ArrowRight size={22} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-                </a>
+                </Link>
               )}
             </m.div>
           </AnimatePresence>
@@ -116,6 +100,12 @@ export default function Temoignages() {
             <ChevronRight size={20} />
           </button>
         </div>
+
+        <p className="text-center mt-8">
+          <Link href="/avis" className="text-orange-700 hover:text-orange-900 font-semibold underline">
+            Lire les {avis.length} avis sélectionnés
+          </Link>
+        </p>
       </div>
     </section>
   );

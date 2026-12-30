@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL, priority: 1 },
     { url: `${SITE_URL}/services`, priority: 0.9 },
     { url: `${SITE_URL}/galerie`, priority: 0.8 },
+    { url: `${SITE_URL}/avis`, priority: 0.7 },
     { url: `${SITE_URL}/mentions-legales`, priority: 0.1 },
   ];
 }

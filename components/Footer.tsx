@@ -64,6 +64,7 @@ export default function Footer() {
                 </a>
               </li>
               <li><Link href="/galerie" className="hover:text-orange-400 transition-colors">Galerie</Link></li>
+              <li><Link href="/avis" className="hover:text-orange-400 transition-colors">Avis clients</Link></li>
               <li><Link href="/#Contact" className="hover:text-orange-400 transition-colors">Contact</Link></li>
               <li><Link href="/mentions-legales" className="hover:text-orange-400 transition-colors">Mentions légales</Link></li>
             </ul>
