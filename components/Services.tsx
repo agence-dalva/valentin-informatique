@@ -83,7 +83,7 @@ export default function Services() {
           <div className="inline-flex items-center gap-3 bg-white border border-orange-200 rounded-2xl px-6 py-4 shadow-sm">
             <span className="text-2xl">🌐</span>
             <div className="text-left">
-              <p className="text-sm font-semibold text-gray-900">Besoin d'un site internet ?</p>
+              <p className="text-sm font-semibold text-gray-900">Besoin d&apos;un site internet ?</p>
               <p className="text-xs text-gray-500">Nous travaillons avec notre partenaire</p>
             </div>
             <a

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { ChevronLeft, ChevronRight, Star, Quote } from "lucide-react";
 import AnimatedSection from "./AnimatedSection";
 
@@ -77,7 +77,7 @@ export default function Temoignages() {
                       <Star key={i} size={14} className="text-yellow-400 fill-yellow-400" />
                     ))}
                   </div>
-                  <p className="text-gray-700 text-sm leading-relaxed mb-5 italic">"{t.texte}"</p>
+                  <p className="text-gray-700 text-sm leading-relaxed mb-5 italic">&quot;{t.texte}&quot;</p>
                   <div className="flex items-center gap-3 pt-4 border-t border-gray-200">
                     <div className="w-10 h-10 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0">
                       {t.initiale}
@@ -94,19 +94,22 @@ export default function Temoignages() {
         </div>
 
         <div className="flex items-center justify-center gap-5 mt-10">
-          <button onClick={() => navigate(-1)} className="p-3 rounded-full border border-gray-200 hover:border-orange-400 hover:text-orange-500 hover:bg-orange-50 transition-all">
+          <button type="button" aria-label="Avis précédents" onClick={() => navigate(-1)} className="p-3 rounded-full border border-gray-200 hover:border-orange-400 hover:text-orange-500 hover:bg-orange-50 transition-all">
             <ChevronLeft size={20} />
           </button>
           <div className="flex gap-2">
             {Array.from({ length: totalPages }).map((_, i) => (
               <button
                 key={i}
+                type="button"
+                aria-label={`Page d'avis ${i + 1}`}
+                aria-current={i === page}
                 onClick={() => { setDirection(i > page ? 1 : -1); setPage(i); }}
                 className={`h-2 rounded-full transition-all duration-300 ${i === page ? "w-8 bg-orange-500" : "w-2 bg-gray-300"}`}
               />
             ))}
           </div>
-          <button onClick={() => navigate(1)} className="p-3 rounded-full border border-gray-200 hover:border-orange-400 hover:text-orange-500 hover:bg-orange-50 transition-all">
+          <button type="button" aria-label="Avis suivants" onClick={() => navigate(1)} className="p-3 rounded-full border border-gray-200 hover:border-orange-400 hover:text-orange-500 hover:bg-orange-50 transition-all">
             <ChevronRight size={20} />
           </button>
         </div>

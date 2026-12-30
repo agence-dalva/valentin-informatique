@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { ArrowRight, Monitor, Laptop, Wrench, HeartHandshake } from "lucide-react";
 
 const tags = [
@@ -58,7 +58,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-lg text-gray-300 leading-relaxed mb-10 max-w-xl"
           >
-            Vente d'ordinateurs, assemblage sur mesure, dépannage toutes marques et interventions
+            Vente d&apos;ordinateurs, assemblage sur mesure, dépannage toutes marques et interventions
             à domicile. Des solutions adaptées à vos besoins, avec le sérieux que vous méritez.
           </motion.p>
 

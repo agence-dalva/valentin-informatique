@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { Menu, X, ExternalLink } from "lucide-react";
 
 const navLinks = [
@@ -38,7 +38,7 @@ export default function Header() {
               width={170}
               height={52}
               className="object-contain"
-              priority
+              preload
             />
           </Link>
 
@@ -79,6 +79,7 @@ export default function Header() {
             className="md:hidden p-2 text-gray-600 hover:text-orange-500 transition-colors"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Menu"
+            aria-expanded={menuOpen}
           >
             {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>

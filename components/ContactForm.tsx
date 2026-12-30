@@ -1,14 +1,22 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { Send, CheckCircle, Phone, Mail, MapPin } from "lucide-react";
+import { envoyerMessage } from "@/app/actions";
 import AnimatedSection from "./AnimatedSection";
 
 export default function ContactForm() {
   const [form, setForm] = useState({ nom: "", email: "", telephone: "", message: "" });
   const [status, setStatus] = useState<"idle" | "success">("idle");
   const [loading, setLoading] = useState(false);
+  const [erreur, setErreur] = useState("");
+  const [piege, setPiege] = useState("");
+  const afficheA = useRef(0);
+
+  useEffect(() => {
+    afficheA.current = Date.now();
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -17,10 +25,20 @@ export default function ContactForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 1200));
-    setStatus("success");
-    setLoading(false);
-    setForm({ nom: "", email: "", telephone: "", message: "" });
+    setErreur("");
+    try {
+      const result = await envoyerMessage({ ...form, piege, duree: Date.now() - afficheA.current });
+      if (result.ok) {
+        setStatus("success");
+        setForm({ nom: "", email: "", telephone: "", message: "" });
+      } else {
+        setErreur(result.error);
+      }
+    } catch {
+      setErreur("Connexion impossible. Réessayez, ou appelez-nous au 06 66 27 81 08.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -71,6 +89,7 @@ export default function ContactForm() {
               <div className="flex gap-3">
                 <a
                   href="https://www.facebook.com/valentin.informatique"
+                  aria-label="Facebook"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 bg-white/10 hover:bg-orange-500 border border-white/10 rounded-xl flex items-center justify-center text-gray-300 hover:text-white transition-all duration-200"
@@ -81,6 +100,7 @@ export default function ContactForm() {
                 </a>
                 <a
                   href="https://www.instagram.com/valentininformatique/"
+                  aria-label="Instagram"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 bg-white/10 hover:bg-orange-500 border border-white/10 rounded-xl flex items-center justify-center text-gray-300 hover:text-white transition-all duration-200"
@@ -134,6 +154,8 @@ export default function ContactForm() {
                         name="nom"
                         type="text"
                         required
+                        maxLength={100}
+                        autoComplete="name"
                         value={form.nom}
                         onChange={handleChange}
                         placeholder="Votre nom"
@@ -148,6 +170,8 @@ export default function ContactForm() {
                         id="telephone"
                         name="telephone"
                         type="tel"
+                        maxLength={25}
+                        autoComplete="tel"
                         value={form.telephone}
                         onChange={handleChange}
                         placeholder="06 XX XX XX XX"
@@ -164,6 +188,8 @@ export default function ContactForm() {
                       name="email"
                       type="email"
                       required
+                      maxLength={254}
+                      autoComplete="email"
                       value={form.email}
                       onChange={handleChange}
                       placeholder="votre@email.com"
@@ -179,14 +205,30 @@ export default function ContactForm() {
                       name="message"
                       rows={5}
                       required
+                      maxLength={5000}
                       value={form.message}
                       onChange={handleChange}
                       placeholder="Décrivez votre demande..."
                       className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder:text-gray-500 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition resize-none"
                     />
                   </div>
+                  {/* Champ piège pour les robots, caché aux visiteurs et aux lecteurs d'écran */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="piege">Ne pas remplir</label>
+                    <input
+                      id="piege"
+                      name="piege"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={piege}
+                      onChange={(e) => setPiege(e.target.value)}
+                    />
+                  </div>
+                  <p role="alert" className="text-sm text-red-300 empty:hidden">{erreur}</p>
                   <button
                     type="submit"
+                    aria-label={loading ? "Envoi en cours" : undefined}
                     disabled={loading}
                     className="w-full bg-orange-500 hover:bg-orange-400 disabled:bg-orange-800 text-white font-semibold py-3.5 rounded-xl flex items-center justify-center gap-2 transition-all duration-200 hover:shadow-lg hover:shadow-orange-500/30"
                   >

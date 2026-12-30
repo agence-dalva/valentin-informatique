@@ -18,6 +18,7 @@ export default function Boutique() {
                 src="/Image boutique.jpg"
                 alt="Boutique Valentin Informatique à Montbéliard"
                 fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover scale-[1.04]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
